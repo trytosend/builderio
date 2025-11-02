@@ -1,149 +1,102 @@
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-    <div class="space-y-8">
-      <!-- Header -->
-      <div class="space-y-2">
-        <a href="/" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium mb-6">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          Back to Home
-        </a>
-        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900">User Profile Form</h1>
-        <p class="text-lg text-slate-600">Fill in your information to complete your profile</p>
-      </div>
+<form [formGroup]="form" class="form-container">
+  <!-- Name Field -->
+  <mat-form-field class="form-field">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" placeholder="Mr. Bombastic" type="text" />
+    @if (form.get('name')?.hasError('required')) {
+      <mat-error>Name is required</mat-error>
+    }
+    @if (form.get('name')?.hasError('minlength')) {
+      <mat-error>Must be at least 2 characters</mat-error>
+    }
+  </mat-form-field>
 
-      <!-- Form Card -->
-      <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-8 sm:p-10 border border-slate-100">
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
-          <!-- Name Field -->
-          <div class="space-y-2">
-            <label for="name" class="text-sm font-semibold text-slate-900">Name</label>
-            <input
-              type="text"
-              id="name"
-              formControlName="name"
-              placeholder="Mr. Bombastic"
-              class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors duration-200"
-            />
-            <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-sm text-red-600">
-              Name is required and must be at least 2 characters
-            </div>
-          </div>
+  <!-- About Field -->
+  <mat-form-field class="form-field">
+    <mat-label>About you</mat-label>
+    <textarea
+      matInput
+      formControlName="about"
+      placeholder="Tell us about yourself..."
+      matTextareaAutosize
+      minRows="4"
+      maxRows="6"
+    ></textarea>
+    @if (form.get('about')?.hasError('required')) {
+      <mat-error>About field is required</mat-error>
+    }
+    @if (form.get('about')?.hasError('minlength')) {
+      <mat-error>Must be at least 10 characters</mat-error>
+    }
+  </mat-form-field>
 
-          <!-- About Field -->
-          <div class="space-y-2">
-            <label for="about" class="text-sm font-semibold text-slate-900">About you</label>
-            <textarea
-              id="about"
-              formControlName="about"
-              placeholder="Tell us about yourself..."
-              rows="4"
-              class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors duration-200 resize-none"
-            ></textarea>
-            <div *ngIf="form.get('about')?.invalid && form.get('about')?.touched" class="text-sm text-red-600">
-              About field is required and must be at least 10 characters
-            </div>
-          </div>
+  <!-- Gender Dropdown -->
+  <mat-form-field class="form-field">
+    <mat-label>Gender</mat-label>
+    <mat-select formControlName="gender">
+      <mat-option value="">Value</mat-option>
+      @for (option of genderOptions; track option.value) {
+        <mat-option [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      }
+    </mat-select>
+    @if (form.get('gender')?.hasError('required')) {
+      <mat-error>Gender is required</mat-error>
+    }
+  </mat-form-field>
 
-          <!-- Gender Dropdown -->
-          <div class="space-y-2">
-            <label for="gender" class="text-sm font-semibold text-slate-900">Gender</label>
-            <select
-              id="gender"
-              formControlName="gender"
-              class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors duration-200 appearance-none cursor-pointer"
-              style="background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22%236b7280%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 14l-7 7m0 0l-7-7m7 7V3%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em 1.5em; padding-right: 2.5rem;"
-            >
-              <option value="" disabled selected>Value</option>
-              <option *ngFor="let option of genderOptions" [value]="option.value">
-                {{ option.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('gender')?.invalid && form.get('gender')?.touched" class="text-sm text-red-600">
-              Gender is required
-            </div>
-          </div>
+  <!-- Year of Birth Dropdown -->
+  <mat-form-field class="form-field">
+    <mat-label>Year of birth</mat-label>
+    <mat-select formControlName="yearOfBirth">
+      <mat-option value="">Year</mat-option>
+      @for (year of years; track year) {
+        <mat-option [value]="year">
+          {{ year }}
+        </mat-option>
+      }
+    </mat-select>
+    @if (form.get('yearOfBirth')?.hasError('required')) {
+      <mat-error>Year of birth is required</mat-error>
+    }
+  </mat-form-field>
 
-          <!-- Year of Birth Dropdown -->
-          <div class="space-y-2">
-            <label for="yearOfBirth" class="text-sm font-semibold text-slate-900">Year of birth</label>
-            <select
-              id="yearOfBirth"
-              formControlName="yearOfBirth"
-              class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors duration-200 appearance-none cursor-pointer"
-              style="background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22%236b7280%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 14l-7 7m0 0l-7-7m7 7V3%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em 1.5em; padding-right: 2.5rem;"
-            >
-              <option value="" disabled selected>Year</option>
-              <option *ngFor="let year of years" [value]="year">
-                {{ year }}
-              </option>
-            </select>
-            <div *ngIf="form.get('yearOfBirth')?.invalid && form.get('yearOfBirth')?.touched" class="text-sm text-red-600">
-              Year of birth is required
-            </div>
-          </div>
+  <!-- Category Dropdown -->
+  <mat-form-field class="form-field">
+    <mat-label>Category</mat-label>
+    <mat-select formControlName="category">
+      <mat-option value="">Value</mat-option>
+      @for (option of categoryOptions; track option.value) {
+        <mat-option [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      }
+    </mat-select>
+    @if (form.get('category')?.hasError('required')) {
+      <mat-error>Category is required</mat-error>
+    }
+  </mat-form-field>
 
-          <!-- Category Dropdown -->
-          <div class="space-y-2">
-            <label for="category" class="text-sm font-semibold text-slate-900">Category</label>
-            <select
-              id="category"
-              formControlName="category"
-              class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors duration-200 appearance-none cursor-pointer"
-              style="background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22%236b7280%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 14l-7 7m0 0l-7-7m7 7V3%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em 1.5em; padding-right: 2.5rem;"
-            >
-              <option value="" disabled selected>Value</option>
-              <option *ngFor="let option of categoryOptions" [value]="option.value">
-                {{ option.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('category')?.invalid && form.get('category')?.touched" class="text-sm text-red-600">
-              Category is required
-            </div>
-          </div>
-
-          <!-- Subcategory Dropdown -->
-          <div class="space-y-2">
-            <label for="subcategory" class="text-sm font-semibold text-slate-900">Sub-category</label>
-            <select
-              id="subcategory"
-              formControlName="subcategory"
-              [disabled]="currentSubcategories.length === 0"
-              class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors duration-200 appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              style="background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22%236b7280%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 14l-7 7m0 0l-7-7m7 7V3%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em 1.5em; padding-right: 2.5rem;"
-            >
-              <option value="" disabled selected>
-                {{ currentSubcategories.length === 0 ? 'Select a category first' : 'Value' }}
-              </option>
-              <option *ngFor="let option of currentSubcategories" [value]="option.value">
-                {{ option.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('subcategory')?.invalid && form.get('subcategory')?.touched" class="text-sm text-red-600">
-              Sub-category is required
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-slate-200">
-            <button
-              type="button"
-              (click)="resetForm()"
-              class="flex-1 px-6 py-3 rounded-lg border-2 border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-400 transition-colors duration-200"
-            >
-              Reset
-            </button>
-            <button
-              type="submit"
-              [disabled]="!form.valid"
-              class="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Submit
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
+  <!-- Subcategory Dropdown -->
+  <mat-form-field class="form-field">
+    <mat-label>Sub-category</mat-label>
+    <mat-select formControlName="subcategory" [disabled]="currentSubcategories.length === 0">
+      <mat-option value="">
+        @if (currentSubcategories.length === 0) {
+          Select a category first
+        } @else {
+          Value
+        }
+      </mat-option>
+      @for (option of currentSubcategories; track option.value) {
+        <mat-option [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      }
+    </mat-select>
+    @if (form.get('subcategory')?.hasError('required')) {
+      <mat-error>Sub-category is required</mat-error>
+    }
+  </mat-form-field>
+</form>
