@@ -8,12 +8,12 @@
       placeholder="Mr. Bombastic"
       type="text"
     />
-    <mat-error *ngIf="form.get('name')?.hasError('required')">
-      Name is required
-    </mat-error>
-    <mat-error *ngIf="form.get('name')?.hasError('minlength')">
-      Must be at least 2 characters
-    </mat-error>
+    @if (form.get('name')?.hasError('required')) {
+      <mat-error>Name is required</mat-error>
+    }
+    @if (form.get('name')?.hasError('minlength')) {
+      <mat-error>Must be at least 2 characters</mat-error>
+    }
   </mat-form-field>
 
   <!-- About Field -->
@@ -27,12 +27,12 @@
       minRows="4"
       maxRows="6"
     ></textarea>
-    <mat-error *ngIf="form.get('about')?.hasError('required')">
-      About field is required
-    </mat-error>
-    <mat-error *ngIf="form.get('about')?.hasError('minlength')">
-      Must be at least 10 characters
-    </mat-error>
+    @if (form.get('about')?.hasError('required')) {
+      <mat-error>About field is required</mat-error>
+    }
+    @if (form.get('about')?.hasError('minlength')) {
+      <mat-error>Must be at least 10 characters</mat-error>
+    }
   </mat-form-field>
 
   <!-- Gender Dropdown -->
@@ -40,13 +40,15 @@
     <mat-label>Gender</mat-label>
     <mat-select formControlName="gender">
       <mat-option value="">Value</mat-option>
-      <mat-option *ngFor="let option of genderOptions" [value]="option.value">
-        {{ option.label }}
-      </mat-option>
+      @for (option of genderOptions; track option.value) {
+        <mat-option [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      }
     </mat-select>
-    <mat-error *ngIf="form.get('gender')?.hasError('required')">
-      Gender is required
-    </mat-error>
+    @if (form.get('gender')?.hasError('required')) {
+      <mat-error>Gender is required</mat-error>
+    }
   </mat-form-field>
 
   <!-- Year of Birth Dropdown -->
@@ -54,13 +56,15 @@
     <mat-label>Year of birth</mat-label>
     <mat-select formControlName="yearOfBirth">
       <mat-option value="">Year</mat-option>
-      <mat-option *ngFor="let year of years" [value]="year">
-        {{ year }}
-      </mat-option>
+      @for (year of years; track year) {
+        <mat-option [value]="year">
+          {{ year }}
+        </mat-option>
+      }
     </mat-select>
-    <mat-error *ngIf="form.get('yearOfBirth')?.hasError('required')">
-      Year of birth is required
-    </mat-error>
+    @if (form.get('yearOfBirth')?.hasError('required')) {
+      <mat-error>Year of birth is required</mat-error>
+    }
   </mat-form-field>
 
   <!-- Category Dropdown -->
@@ -68,13 +72,15 @@
     <mat-label>Category</mat-label>
     <mat-select formControlName="category">
       <mat-option value="">Value</mat-option>
-      <mat-option *ngFor="let option of categoryOptions" [value]="option.value">
-        {{ option.label }}
-      </mat-option>
+      @for (option of categoryOptions; track option.value) {
+        <mat-option [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      }
     </mat-select>
-    <mat-error *ngIf="form.get('category')?.hasError('required')">
-      Category is required
-    </mat-error>
+    @if (form.get('category')?.hasError('required')) {
+      <mat-error>Category is required</mat-error>
+    }
   </mat-form-field>
 
   <!-- Subcategory Dropdown -->
@@ -82,14 +88,20 @@
     <mat-label>Sub-category</mat-label>
     <mat-select formControlName="subcategory" [disabled]="currentSubcategories.length === 0">
       <mat-option value="">
-        {{ currentSubcategories.length === 0 ? 'Select a category first' : 'Value' }}
+        @if (currentSubcategories.length === 0) {
+          Select a category first
+        } @else {
+          Value
+        }
       </mat-option>
-      <mat-option *ngFor="let option of currentSubcategories" [value]="option.value">
-        {{ option.label }}
-      </mat-option>
+      @for (option of currentSubcategories; track option.value) {
+        <mat-option [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      }
     </mat-select>
-    <mat-error *ngIf="form.get('subcategory')?.hasError('required')">
-      Sub-category is required
-    </mat-error>
+    @if (form.get('subcategory')?.hasError('required')) {
+      <mat-error>Sub-category is required</mat-error>
+    }
   </mat-form-field>
 </form>
