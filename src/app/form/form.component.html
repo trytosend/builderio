@@ -1,145 +1,137 @@
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-    <div class="space-y-8">
+<div class="page-container">
+  <div class="page-wrapper">
+    <div class="page-content">
       <!-- Header -->
-      <div class="space-y-2">
-        <a href="/" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium mb-6">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="header-section">
+        <a href="/" class="back-link">
+          <svg class="back-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
           </svg>
           Back to Home
         </a>
-        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900">User Profile Form</h1>
-        <p class="text-lg text-slate-600">Fill in your information to complete your profile</p>
+        <h1 class="page-title">User Profile Form</h1>
+        <p class="page-subtitle">Fill in your information to complete your profile</p>
       </div>
 
       <!-- Form Card -->
-      <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-8 sm:p-10 border border-slate-100">
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+      <mat-card class="form-card">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
           <!-- Name Field -->
-          <div class="form-field">
-            <label for="name" class="field-label">Name</label>
+          <mat-form-field class="form-field">
+            <mat-label>Name</mat-label>
             <input
-              type="text"
-              id="name"
+              matInput
               formControlName="name"
               placeholder="Mr. Bombastic"
-              class="field-input"
+              type="text"
             />
-            <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="field-error">
-              Name is required and must be at least 2 characters
-            </div>
-          </div>
+            <mat-error *ngIf="form.get('name')?.hasError('required')">
+              Name is required
+            </mat-error>
+            <mat-error *ngIf="form.get('name')?.hasError('minlength')">
+              Must be at least 2 characters
+            </mat-error>
+          </mat-form-field>
 
           <!-- About Field -->
-          <div class="form-field">
-            <label for="about" class="field-label">About you</label>
+          <mat-form-field class="form-field">
+            <mat-label>About you</mat-label>
             <textarea
-              id="about"
+              matInput
               formControlName="about"
               placeholder="Tell us about yourself..."
-              rows="4"
-              class="field-input textarea-input"
+              matTextareaAutosize
+              minRows="4"
+              maxRows="6"
             ></textarea>
-            <div *ngIf="form.get('about')?.invalid && form.get('about')?.touched" class="field-error">
-              About field is required and must be at least 10 characters
-            </div>
-          </div>
+            <mat-error *ngIf="form.get('about')?.hasError('required')">
+              About field is required
+            </mat-error>
+            <mat-error *ngIf="form.get('about')?.hasError('minlength')">
+              Must be at least 10 characters
+            </mat-error>
+          </mat-form-field>
 
           <!-- Gender Dropdown -->
-          <div class="form-field">
-            <label for="gender" class="field-label">Gender</label>
-            <select
-              id="gender"
-              formControlName="gender"
-              class="field-input select-input"
-            >
-              <option value="" disabled selected>Value</option>
-              <option *ngFor="let option of genderOptions" [value]="option.value">
+          <mat-form-field class="form-field">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option value="">Select Gender</mat-option>
+              <mat-option *ngFor="let option of genderOptions" [value]="option.value">
                 {{ option.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('gender')?.invalid && form.get('gender')?.touched" class="field-error">
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('gender')?.hasError('required')">
               Gender is required
-            </div>
-          </div>
+            </mat-error>
+          </mat-form-field>
 
           <!-- Year of Birth Dropdown -->
-          <div class="form-field">
-            <label for="yearOfBirth" class="field-label">Year of birth</label>
-            <select
-              id="yearOfBirth"
-              formControlName="yearOfBirth"
-              class="field-input select-input"
-            >
-              <option value="" disabled selected>Year</option>
-              <option *ngFor="let year of years" [value]="year">
+          <mat-form-field class="form-field">
+            <mat-label>Year of birth</mat-label>
+            <mat-select formControlName="yearOfBirth">
+              <mat-option value="">Select Year</mat-option>
+              <mat-option *ngFor="let year of years" [value]="year">
                 {{ year }}
-              </option>
-            </select>
-            <div *ngIf="form.get('yearOfBirth')?.invalid && form.get('yearOfBirth')?.touched" class="field-error">
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('yearOfBirth')?.hasError('required')">
               Year of birth is required
-            </div>
-          </div>
+            </mat-error>
+          </mat-form-field>
 
           <!-- Category Dropdown -->
-          <div class="form-field">
-            <label for="category" class="field-label">Category</label>
-            <select
-              id="category"
-              formControlName="category"
-              class="field-input select-input"
-            >
-              <option value="" disabled selected>Value</option>
-              <option *ngFor="let option of categoryOptions" [value]="option.value">
+          <mat-form-field class="form-field">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              <mat-option value="">Select Category</mat-option>
+              <mat-option *ngFor="let option of categoryOptions" [value]="option.value">
                 {{ option.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('category')?.invalid && form.get('category')?.touched" class="field-error">
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('category')?.hasError('required')">
               Category is required
-            </div>
-          </div>
+            </mat-error>
+          </mat-form-field>
 
           <!-- Subcategory Dropdown -->
-          <div class="form-field">
-            <label for="subcategory" class="field-label">Sub-category</label>
-            <select
-              id="subcategory"
-              formControlName="subcategory"
-              [disabled]="currentSubcategories.length === 0"
-              class="field-input select-input"
-            >
-              <option value="" disabled selected>
-                {{ currentSubcategories.length === 0 ? 'Select a category first' : 'Value' }}
-              </option>
-              <option *ngFor="let option of currentSubcategories" [value]="option.value">
+          <mat-form-field class="form-field">
+            <mat-label>Sub-category</mat-label>
+            <mat-select formControlName="subcategory" [disabled]="currentSubcategories.length === 0">
+              <mat-option value="">
+                {{ currentSubcategories.length === 0 ? 'Select a category first' : 'Select Sub-category' }}
+              </mat-option>
+              <mat-option *ngFor="let option of currentSubcategories" [value]="option.value">
                 {{ option.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('subcategory')?.invalid && form.get('subcategory')?.touched" class="field-error">
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('subcategory')?.hasError('required')">
               Sub-category is required
-            </div>
-          </div>
+            </mat-error>
+          </mat-form-field>
 
           <!-- Action Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-slate-200">
+          <div class="button-group">
             <button
+              mat-stroked-button
               type="button"
               (click)="resetForm()"
-              class="flex-1 px-6 py-3 rounded-lg border-2 border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-400 transition-colors duration-200"
+              class="reset-button"
             >
               Reset
             </button>
             <button
+              mat-raised-button
+              color="primary"
               type="submit"
               [disabled]="!form.valid"
-              class="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              class="submit-button"
             >
               Submit
             </button>
           </div>
         </form>
-      </div>
+      </mat-card>
     </div>
   </div>
 </div>
