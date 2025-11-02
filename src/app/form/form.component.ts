@@ -18,7 +18,8 @@ import { MatTextareaAutosize } from '@angular/material/input';
     MatInputModule,
     MatSelectModule,
     MatButtonModule,
-    MatCardModule
+    MatCardModule,
+    MatTextareaAutosize
   ],
   templateUrl: './form.component.html',
   styleUrl: './form.component.scss'
