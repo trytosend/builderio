@@ -2,12 +2,7 @@
   <!-- Name Field -->
   <mat-form-field class="form-field">
     <mat-label>Name</mat-label>
-    <input
-      matInput
-      formControlName="name"
-      placeholder="Mr. Bombastic"
-      type="text"
-    />
+    <input matInput formControlName="name" placeholder="Mr. Bombastic" type="text" />
     @if (form.get('name')?.hasError('required')) {
       <mat-error>Name is required</mat-error>
     }
